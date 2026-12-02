@@ -621,7 +621,9 @@
     };
     btn.disabled = true; btn.textContent = 'Sending…'; status.className = 'form-status';
     try {
-      const r = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) });
+      const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), 15000);
+      const r = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data), signal: ctrl.signal });
+      clearTimeout(timer);
       const j = await r.json().catch(() => ({}));
       if (!r.ok || String(j.success) === 'false') throw new Error(j.message || r.status);
       quote.reset(); fill();
@@ -629,7 +631,9 @@
       status.textContent = `Thanks, ${data.Name}! Your request was sent. We'll be in touch soon.`;
     } catch (err) {
       status.className = 'form-status err';
-      status.innerHTML = 'Sorry, your request didn\'t go through. Please call <a href="tel:3095071823">309.507.1823</a> or email <a href="mailto:f2solutionsqc@gmail.com">f2solutionsqc@gmail.com</a>.';
+      const body = Object.entries(data).filter(([k]) => !k.startsWith('_')).map(([k, v]) => `${k[0].toUpperCase() + k.slice(1)}: ${v}`).join('\n');
+      const mail = `mailto:f2solutionsqc@gmail.com?subject=${encodeURIComponent(data._subject)}&body=${encodeURIComponent(body)}`;
+      status.innerHTML = `Our form is having trouble right now, but your details are saved below. <a class="btn btn-white" style="display:flex;margin:12px 0 8px" href="${mail}">Send by email instead</a>Or call <a href="tel:3095071823">309.507.1823</a>.`;
     } finally {
       btn.disabled = false; btn.textContent = label;
     }
