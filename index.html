@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>F2 Solutions | Property, Security &amp; Radio | Quad Cities</title>
+<title>F2 Solutions | Property Services, Ring Security &amp; Radio Engineering</title>
 <meta name="description" content="F2 Solutions is a fully insured LLC in Davenport, IA. Property services and certified Ring camera installation within 60 miles of the Quad Cities, and radio station engineering (transmitter work, studio builds, audio links, station IT) within 350 miles of the Quad Cities.">
 <link rel="canonical" href="https://www.f2solutionsqc.com/">
 <meta property="og:type" content="website">
@@ -81,8 +81,49 @@
   .nav-ins{display:inline-flex;align-items:center;gap:6px;font-family:Poppins;font-size:13px;font-weight:600;color:#fff}
   .nav-ins svg{color:var(--red)}
 
+  section[id],#divisions{scroll-margin-top:84px}
+  /* Founder-led hero */
+  .fhero{position:relative;overflow:hidden;background:radial-gradient(90% 80% at 75% 30%,#a01212 0%,#6d0303 35%,#2a0707 70%,var(--bg) 100%)}
+  .fhero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:72px 72px;opacity:.5;mask-image:radial-gradient(70% 60% at 60% 30%,#000,transparent 75%);-webkit-mask-image:radial-gradient(70% 60% at 60% 30%,#000,transparent 75%)}
+  .fh-founder{position:absolute;right:max(0px,calc(50% - 660px));top:40px;height:min(calc(100vh - 220px),620px);z-index:1;filter:drop-shadow(0 30px 60px rgba(0,0,0,.45))}
+  .fh-founder img{height:100%;width:auto;display:block;mask-image:linear-gradient(to bottom,#000 70%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent 100%)}
+  .fh-tag{position:absolute;right:max(40px,calc(50% - 560px));top:calc(40px + min(calc(100vh - 220px),620px) - 70px);z-index:3;text-align:right;font-family:Poppins}
+  .fh-tag b{display:block;font-size:17px;font-weight:600}.fh-tag span{font-size:12px;letter-spacing:.2em;color:#f0caca;text-transform:uppercase}
+  .fh-copy{position:relative;z-index:2;max-width:var(--max);margin:0 auto;padding:70px 24px 50px}
+  .fh-eyebrow{display:inline-flex;gap:10px;align-items:center;font-family:Poppins;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#f3d2d2;padding:8px 14px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:rgba(0,0,0,.2)}
+  .fh-eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red)}
+  .fh-title{font-size:clamp(46px,7.4vw,104px);line-height:.95;font-weight:800;letter-spacing:-.02em;margin:26px 0 22px;color:#fff}
+  .fh-title span{display:block}.fh-title span:nth-child(2){color:#ff6b5e}
+  .fh-lead{max-width:520px;font-size:clamp(16px,1.4vw,19px);color:#f1dede;line-height:1.6;margin-bottom:30px}
+  .fh-ctas{display:flex;gap:12px;flex-wrap:wrap}
+  .fh-ctas .btn-ghost{border-color:rgba(255,255,255,.35)}
+  .fh-stats{position:relative;z-index:2;max-width:var(--max);margin:0 auto;padding:0 24px 40px;display:grid;grid-template-columns:repeat(4,minmax(0,170px))}
+  .fh-stat{padding:18px 20px 0 0;border-top:1px solid rgba(255,255,255,.25);margin-right:20px}
+  .fh-stat b{display:block;font-family:Poppins;font-size:30px;font-weight:700;color:#fff}.fh-stat span{font-size:13px;color:#e8cccc}
+  .fh-cards{position:relative;z-index:3;max-width:var(--max);margin:0 auto;padding:0 24px 64px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .fh-card{position:relative;height:270px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#1a0b0b;text-decoration:none;color:#fff}
+  .fh-card img.ph{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .fh-card:hover img.ph{transform:scale(1.05)}
+  .fh-card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,4,4,.92) 10%,transparent 65%)}
+  .fh-card .t{position:absolute;left:22px;right:22px;bottom:20px;z-index:2}
+  .fh-card small{font-family:Poppins;font-size:11px;letter-spacing:.2em;color:#ffb3ab;text-transform:uppercase}
+  .fh-card h3{font-size:21px;margin:6px 0 4px;color:#fff}.fh-card p{font-size:14px;color:#e2d2d2}
+  .fh-card .ringbg{display:grid;place-items:center;height:100%;background:radial-gradient(circle at 50% 40%,#5a0b0b,#160808 70%)}.fh-card .ringbg img{width:42%}
+  @media(max-width:900px){
+    .fh-founder{right:-60px;top:24px;height:min(50vh,440px)}
+    .fh-founder img{mask-image:linear-gradient(to bottom,#000 55%,transparent 95%);-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 95%)}
+    .fh-tag{display:none}
+    .fh-copy{padding-top:44px}
+    .fh-title{text-shadow:0 4px 30px rgba(0,0,0,.5)}
+    .fh-lead{max-width:62%}
+    .fh-stats{grid-template-columns:repeat(2,1fr);row-gap:18px}
+    .fh-cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:48px}
+    .fh-card{flex:0 0 78%;scroll-snap-align:start;height:230px}
+  }
+  @media(max-width:480px){.fh-eyebrow{font-size:10px;letter-spacing:.12em;padding:7px 12px;white-space:nowrap}.fh-cards{padding-left:16px;padding-right:16px;scroll-padding-left:16px}.fh-lead{max-width:100%;background:linear-gradient(90deg,rgba(40,5,5,.75),transparent);padding-right:30px}.fh-founder{height:min(42vh,340px);right:-90px;top:30px}}
+
   /* Division selector (like the reference's tile row) */
-  .selector{position:relative;margin:-64px auto 0;max-width:980px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:10px;border:1px solid var(--line-2);border-radius:22px;background:rgba(20,10,10,.82);backdrop-filter:blur(12px);box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
+  .selector{position:relative;margin:48px auto 0;max-width:980px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:10px;border:1px solid var(--line-2);border-radius:22px;background:rgba(20,10,10,.82);backdrop-filter:blur(12px);box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
   .sel{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--muted);cursor:pointer;font:inherit;text-align:left;transition:.2s}
   .sel:hover{color:#fff;border-color:var(--line-2)}
   .sel[aria-selected="true"]{background:linear-gradient(135deg,rgba(160,18,18,.35),rgba(125,0,0,.15));border-color:rgba(224,58,47,.55);color:#fff}
@@ -222,7 +263,7 @@
   @media (max-width:980px){
     .menu a:not(.btn){display:none}
     .nav-ins{display:none!important}
-    .selector{grid-template-columns:1fr;margin-top:-50px}
+    .selector{grid-template-columns:1fr;margin-top:32px}
     .panel.on{grid-template-columns:1fr}
     .panel-media{min-height:300px}
     .contact,.foot,.owner,.area{grid-template-columns:1fr}
@@ -279,25 +320,25 @@
 </header>
 
 <main id="top">
-  <section class="hero">
-    <div class="wrap">
-      <div class="stack">
-        <img src="images/logo-mark-white.png" alt="F2 Solutions logo">
-        <b>F2 SOLUTIONS</b>
-        <small>PROPERTY · SECURITY · RADIO</small>
-        <em>MANAGING, MAINTAINING &amp; IMPROVING</em>
-      </div>
-      <h1>Homes, businesses and radio stations, <strong>kept running right.</strong></h1>
-      <p>One fully insured, local team for property maintenance, certified Ring camera installation across the Quad Cities, plus radio station engineering up to 350 miles away.</p>
-      <div class="hero-ctas">
-        <a class="btn btn-white" href="#contact">Get a Free Estimate</a>
-        <a class="btn btn-ghost" href="tel:3095071823">Call 309.507.1823</a>
-      </div>
-      <div class="badges">
-        <span class="badge-ins"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>FULLY INSURED</span>
-        <span>Free Estimates</span>
-        <span class="badge-ring"><img src="images/ring-logo-white.svg" alt="Ring">Certified Installer</span>
-      </div>
+  <section class="fhero">
+    <div class="fh-founder"><img src="images/cammeron-cutout.webp" alt="Cammeron Ford, founder of F2 Solutions"></div>
+    <div class="fh-tag"><b>Cammeron Ford</b><span>Founder &amp; Owner</span></div>
+    <div class="fh-copy">
+      <span class="fh-eyebrow"><i></i>Fully insured · Davenport, Iowa</span>
+      <h1 class="fh-title"><span>Property.</span><span>Security.</span><span>Radio.</span></h1>
+      <p class="fh-lead">One accountable team keeping homes, businesses and radio stations running, from the Quad Cities to stations 350 miles out.</p>
+      <div class="fh-ctas"><a class="btn btn-white" href="#contact">Get a Free Estimate</a><a class="btn btn-ghost" href="tel:3095071823">Call 309.507.1823</a></div>
+    </div>
+    <div class="fh-stats">
+      <div class="fh-stat"><b>3</b><span>Specialized divisions</span></div>
+      <div class="fh-stat"><b>60 mi</b><span>Property &amp; security</span></div>
+      <div class="fh-stat"><b>350 mi</b><span>Radio engineering</span></div>
+      <div class="fh-stat"><b>100%</b><span>Fully insured</span></div>
+    </div>
+    <div class="fh-cards">
+      <a class="fh-card" href="#divisions" data-go="property"><img class="ph" src="images/truck-side.jpg" alt="F2 service truck"><div class="t"><small>Division</small><h3>F2 Property Solutions</h3><p>Repairs, clean-outs, snow &amp; ice, turnovers</p></div></a>
+      <a class="fh-card" href="#divisions" data-go="security"><div class="ringbg"><img src="images/ring-logo-white.svg" alt="Ring"></div><div class="t"><small>Division</small><h3>F2 Security &amp; Smart Home</h3><p>Certified Ring installer · TV mounting</p></div></a>
+      <a class="fh-card" href="#divisions" data-go="radio"><img class="ph" src="images/radio-studio-wall.jpg" alt="Radio studio build-out"><div class="t"><small>Division</small><h3>F2 Radio</h3><p>Transmitters, studios, links &amp; station IT</p></div></a>
     </div>
   </section>
 
