@@ -89,12 +89,15 @@
   .fh-founder img{height:100%;width:auto;display:block;mask-image:linear-gradient(to bottom,#000 70%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent 100%)}
   .fh-tag{position:absolute;right:max(40px,calc(50% - 560px));top:calc(40px + min(calc(100vh - 220px),620px) - 70px);z-index:3;text-align:right;font-family:Poppins}
   .fh-tag b{display:block;font-size:17px;font-weight:600}.fh-tag span{font-size:12px;letter-spacing:.2em;color:#f0caca;text-transform:uppercase}
-  .fh-copy{position:relative;z-index:2;max-width:var(--max);margin:0 auto;padding:70px 24px 50px}
+  .fh-copy{position:relative;z-index:2;max-width:var(--max);margin:0 auto;padding:56px 24px 44px}
   .fh-eyebrow{display:inline-flex;gap:10px;align-items:center;font-family:Poppins;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#f3d2d2;padding:8px 14px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:rgba(0,0,0,.2)}
   .fh-eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red)}
-  .fh-title{font-size:clamp(46px,7.4vw,104px);line-height:.95;font-weight:800;letter-spacing:-.02em;margin:26px 0 22px;color:#fff}
+  .fh-title{font-size:clamp(46px,6.6vw,92px);line-height:.95;font-weight:800;letter-spacing:-.02em;margin:22px 0 18px;color:#fff}
   .fh-title span{display:block}.fh-title span:nth-child(2){color:#ff6b5e}
-  .fh-lead{max-width:520px;font-size:clamp(16px,1.4vw,19px);color:#f1dede;line-height:1.6;margin-bottom:30px}
+  .fh-lead{max-width:520px;font-size:clamp(16px,1.4vw,19px);color:#f1dede;line-height:1.6;margin-bottom:24px}
+  .fh-services{display:flex;flex-wrap:wrap;gap:8px;max-width:600px;margin:22px 0 0}
+  .fh-services a{font-family:Poppins;font-size:13px;color:#fff;text-decoration:none;padding:7px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.22);backdrop-filter:blur(6px);transition:.2s}
+  .fh-services a:hover{background:#fff;color:var(--maroon)}
   .fh-ctas{display:flex;gap:12px;flex-wrap:wrap}
   .fh-ctas .btn-ghost{border-color:rgba(255,255,255,.35)}
   .fh-stats{position:relative;z-index:2;max-width:var(--max);margin:0 auto;padding:0 24px 40px;display:grid;grid-template-columns:repeat(4,minmax(0,170px))}
@@ -120,7 +123,7 @@
     .fh-cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:48px}
     .fh-card{flex:0 0 78%;scroll-snap-align:start;height:230px}
   }
-  @media(max-width:480px){.fh-eyebrow{font-size:10px;letter-spacing:.12em;padding:7px 12px;white-space:nowrap}.fh-cards{padding-left:16px;padding-right:16px;scroll-padding-left:16px}.fh-lead{max-width:100%;background:linear-gradient(90deg,rgba(40,5,5,.75),transparent);padding-right:30px}.fh-founder{height:min(42vh,340px);right:-90px;top:30px}}
+  @media(max-width:480px){.fh-services{flex-wrap:nowrap;overflow-x:auto;margin-right:-24px;padding-right:24px;scrollbar-width:none}.fh-services::-webkit-scrollbar{display:none}.fh-services a{white-space:nowrap}.fh-eyebrow{font-size:10px;letter-spacing:.12em;padding:7px 12px;white-space:nowrap}.fh-cards{padding-left:16px;padding-right:16px;scroll-padding-left:16px}.fh-lead{max-width:100%;background:linear-gradient(90deg,rgba(40,5,5,.75),transparent);padding-right:30px}.fh-founder{height:min(42vh,340px);right:-90px;top:30px}}
 
   /* Division selector (like the reference's tile row) */
   .selector{position:relative;margin:48px auto 0;max-width:980px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:10px;border:1px solid var(--line-2);border-radius:22px;background:rgba(20,10,10,.82);backdrop-filter:blur(12px);box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
@@ -324,10 +327,11 @@
     <div class="fh-founder"><img src="images/cammeron-cutout.webp" alt="Cammeron Ford, founder of F2 Solutions"></div>
     <div class="fh-tag"><b>Cammeron Ford</b><span>Founder &amp; Owner</span></div>
     <div class="fh-copy">
-      <span class="fh-eyebrow"><i></i>Fully insured · Davenport, Iowa</span>
+      <span class="fh-eyebrow"><i></i>Fully insured · Free estimates</span>
       <h1 class="fh-title"><span>Property.</span><span>Security.</span><span>Radio.</span></h1>
       <p class="fh-lead">One accountable team keeping homes, businesses and radio stations running, from the Quad Cities to stations 350 miles out.</p>
       <div class="fh-ctas"><a class="btn btn-white" href="#contact">Get a Free Estimate</a><a class="btn btn-ghost" href="tel:3095071823">Call 309.507.1823</a></div>
+      <div class="fh-services" aria-label="Popular services"><a href="#divisions" data-go="property">Handyman repairs</a><a href="#divisions" data-go="property">TV mounting</a><a href="#divisions" data-go="security">Ring cameras</a><a href="#divisions" data-go="property">Flooring &amp; backsplash</a><a href="#divisions" data-go="property">Fixtures &amp; outlets</a><a href="#divisions" data-go="property">Clean-outs</a><a href="#divisions" data-go="property">Snow &amp; ice</a><a href="#divisions" data-go="property">Rental turnovers</a><a href="#divisions" data-go="radio">Transmitters</a><a href="#divisions" data-go="radio">Studio builds</a><a href="#divisions" data-go="radio">STL &amp; IP links</a></div>
     </div>
     <div class="fh-stats">
       <div class="fh-stat"><b>3</b><span>Specialized divisions</span></div>
