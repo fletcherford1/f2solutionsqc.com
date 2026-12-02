@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F2 Solutions | Property, Security &amp; Radio | Quad Cities</title>
+<meta name="description" content="F2 Solutions is a fully insured LLC in Davenport, IA. Property services and certified Ring camera installation within 60 miles of the Quad Cities, and radio station engineering (transmitter work, studio builds, audio links, station IT) within 350 miles of the Quad Cities.">
+<link rel="canonical" href="https://www.f2solutionsqc.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.f2solutionsqc.com/">
+<meta property="og:title" content="F2 Solutions | Property, Security &amp; Radio">
+<meta property="og:description" content="Fully insured property services, certified Ring camera installation and radio station engineering across the Quad Cities.">
+<meta property="og:image" content="https://www.f2solutionsqc.com/images/truck-trailer.jpg">
+<link rel="icon" href="images/logo-mark.png">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --maroon:#7d0000; --maroon-2:#9a0f0f; --red:#e03a2f;
+    --espresso:#2b1112;
+    --bg:#0e0707; --bg-2:#150a0a;
+    --line:rgba(255,255,255,.09); --line-2:rgba(255,255,255,.16);
+    --text:#f4efef; --muted:#b3a6a6; --dim:#8a7d7d;
+    --paper:#f5f3f2; --ink:#1f1414; --ink-2:#5a4f4f;
+    --r:18px; --max:1200px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;font-size:16.5px;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,h4{font-family:Poppins,sans-serif;font-weight:600;line-height:1.15;letter-spacing:-.01em}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:Poppins;font-size:12.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:Poppins;font-weight:500;font-size:15px;text-decoration:none;border-radius:12px;padding:14px 26px;border:1px solid transparent;transition:.2s;cursor:pointer}
+  .btn-red{background:var(--maroon-2);color:#fff;box-shadow:0 10px 30px -10px rgba(224,58,47,.6)}
+  .btn-red:hover{background:var(--red)}
+  .btn-ghost{border-color:var(--line-2);color:#fff;background:rgba(255,255,255,.03)}
+  .btn-ghost:hover{background:rgba(255,255,255,.08)}
+  .btn-white{background:#fff;color:var(--maroon)}
+  .btn-white:hover{background:var(--paper)}
+
+  /* Lockup: his exact mark, wording changed only */
+  .lockup{display:flex;align-items:center;gap:12px;text-decoration:none;line-height:1}
+  .lockup img{height:40px;width:auto}
+  .lockup b{display:block;font-family:Poppins;font-weight:600;font-size:20px;color:#fff;letter-spacing:.02em}
+  .lockup small{display:block;font-family:Poppins;font-weight:400;font-size:9.5px;letter-spacing:.32em;color:var(--muted);margin-top:5px}
+  .stack{display:grid;justify-items:center;text-align:center;line-height:1}
+  .stack img{width:230px;margin-bottom:16px}
+  .stack b{font-family:Poppins;font-weight:600;font-size:46px;color:#fff;letter-spacing:.02em}
+  .stack small{font-family:Poppins;font-weight:400;font-size:14px;letter-spacing:.42em;color:#f3dcdc;margin-top:12px}
+  .stack em{font-style:normal;font-family:Poppins;font-weight:600;font-size:12px;letter-spacing:.14em;color:#fff;margin-top:14px;opacity:.85}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:40;background:rgba(14,7,7,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .menu{display:flex;align-items:center;gap:22px;white-space:nowrap}
+  .menu a:not(.btn){text-decoration:none;font-family:Poppins;font-size:14.5px;color:var(--muted);transition:color .2s}
+  .menu a:not(.btn):hover{color:#fff}
+  .menu .btn{padding:11px 20px;font-size:14px}
+
+  /* Hero: maroon brand-forward, like the truck */
+  .hero{position:relative;overflow:hidden;text-align:center;padding:96px 0 120px;
+    background:radial-gradient(70% 90% at 50% 0%,#a01212 0%,#7d0000 35%,#3d0606 75%,var(--bg) 100%)}
+  .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(60% 70% at 50% 30%,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(60% 70% at 50% 30%,#000 30%,transparent 80%)}
+  .hero .wrap{position:relative}
+  .hero h1{font-size:clamp(30px,3.8vw,48px);font-weight:500;max-width:820px;margin:44px auto 18px;color:#fff}
+  .hero h1 strong{font-weight:700}
+  .hero p{color:#f0dada;max-width:620px;margin:0 auto 32px;font-size:18px}
+  .hero-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .hero-ctas .btn-ghost{border-color:rgba(255,255,255,.35)}
+
+  .badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+  .badges span{display:inline-flex;align-items:center;gap:8px;font-family:Poppins;font-size:13px;font-weight:500;color:#f6e6e6;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.18)}
+  .badges .badge-ring img{height:15px;width:auto}
+  .badges .badge-ins{background:#fff;color:var(--maroon);border-color:#fff;font-weight:700;letter-spacing:.08em}
+  @media (max-width:1320px){.nav-ins{display:none!important}}
+  .nav-ins{display:inline-flex;align-items:center;gap:6px;font-family:Poppins;font-size:13px;font-weight:600;color:#fff}
+  .nav-ins svg{color:var(--red)}
+
+  /* Division selector (like the reference's tile row) */
+  .selector{position:relative;margin:-64px auto 0;max-width:980px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:10px;border:1px solid var(--line-2);border-radius:22px;background:rgba(20,10,10,.82);backdrop-filter:blur(12px);box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
+  .sel{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--muted);cursor:pointer;font:inherit;text-align:left;transition:.2s}
+  .sel:hover{color:#fff;border-color:var(--line-2)}
+  .sel[aria-selected="true"]{background:linear-gradient(135deg,rgba(160,18,18,.35),rgba(125,0,0,.15));border-color:rgba(224,58,47,.55);color:#fff}
+  .sel .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.06);flex:none}
+  .sel[aria-selected="true"] .ic{background:var(--maroon-2)}
+  .sel b{display:block;font-family:Poppins;font-weight:600;font-size:15.5px;color:inherit}
+  .sel b{color:#fff}
+  .sel:not([aria-selected="true"]) b{color:#e6dcdc}
+  .sel span span{font-size:13px;color:var(--muted)}
+
+  section{padding:96px 0}
+  .head{text-align:center;max-width:720px;margin:0 auto 48px}
+  .head h2{font-size:clamp(30px,3.4vw,44px);margin:16px 0 14px}
+  .head h2 em{font-style:normal;color:var(--red)}
+  .head p{color:var(--muted);font-size:17px}
+
+  /* Division panels: light card on dark, like the reference */
+  .panel{display:none;background:var(--paper);color:var(--ink);border-radius:24px;overflow:hidden;grid-template-columns:1.05fr .95fr;box-shadow:0 40px 90px -40px rgba(0,0,0,.9)}
+  .panel.on{display:grid;animation:fade .35s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .panel-copy{padding:48px}
+  .ring-inline{display:block;height:34px;width:auto;margin-top:18px}
+  .tag{display:inline-flex;align-items:center;gap:8px;font-family:Poppins;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--maroon);background:rgba(125,0,0,.08);padding:6px 12px;border-radius:8px}
+  .panel h3{font-size:clamp(26px,2.6vw,34px);color:var(--ink);margin:16px 0 12px}
+  .panel p.lead{color:var(--ink-2);margin-bottom:24px}
+  .svc-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:30px}
+  .svc-list li{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--ink);padding:11px 14px;border:1px solid #e6e0de;border-radius:12px;background:#fff}
+  .svc-list svg{flex:none;margin-top:4px;color:var(--maroon)}
+  .panel-media{position:relative;min-height:440px;background:#1a0c0c}
+  .panel-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .panel-media .chip{position:absolute;left:18px;bottom:18px;background:rgba(14,7,7,.7);backdrop-filter:blur(8px);color:#fff;font-family:Poppins;font-size:13px;padding:8px 14px;border-radius:10px;border:1px solid var(--line-2)}
+  .media-dark{display:grid;place-items:center;background:radial-gradient(80% 80% at 50% 40%,#5a0b0b 0%,#1a0909 70%)}
+  .media-dark::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(circle at 50% 45%,#000 20%,transparent 70%);-webkit-mask-image:radial-gradient(circle at 50% 45%,#000 20%,transparent 70%)}
+  .ring-cert{position:relative;display:grid;justify-items:center;gap:16px;text-align:center}
+  .ring-cert img{width:210px;height:auto;position:static}
+  .ring-cert .rc-line{width:60px;height:2px;background:#1998d5;border-radius:2px}
+  .ring-cert b{font-family:Poppins;font-weight:600;font-size:15px;letter-spacing:.32em;color:#fff}
+
+  /* Gallery */
+  .gallery{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:230px 230px 230px;gap:14px;grid-template-areas:"door plow mow" "door rig rig" "clean rig rig"}
+  .g-door{grid-area:door}.g-plow{grid-area:plow}.g-mow{grid-area:mow}.g-rig{grid-area:rig}.g-clean{grid-area:clean}
+  .gallery figure{position:relative;overflow:hidden;border-radius:var(--r);border:1px solid var(--line)}
+  .gallery img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+  .gallery figure:hover img{transform:scale(1.04)}
+  .gallery figcaption{position:absolute;left:14px;bottom:14px;background:rgba(14,7,7,.7);backdrop-filter:blur(8px);font-family:Poppins;font-size:13.5px;padding:7px 13px;border-radius:10px;border:1px solid var(--line-2)}
+
+  .gallery.radio{grid-template-areas:"rack a b" "rack c d" "e f f"}
+  .r-rack{grid-area:rack}.r-a{grid-area:a}.r-b{grid-area:b}.r-c{grid-area:c}.r-d{grid-area:d}.r-e{grid-area:e}.r-f{grid-area:f}
+
+  /* Stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--bg-2)}
+  .stat{padding:30px 26px;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:0}
+  .stat b{display:block;font-family:Poppins;font-weight:600;font-size:20px;color:#fff;margin-bottom:4px}
+  .stat span{font-size:14px;color:var(--muted)}
+
+  /* Steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .step{padding:30px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg-2)}
+  .step .n{font-family:Poppins;font-weight:600;font-size:14px;color:var(--red);letter-spacing:.1em}
+  .step h3{font-size:20px;margin:12px 0 8px}
+  .step p{color:var(--muted);font-size:15.5px}
+
+  /* Brand band (the truck look) */
+  .band{position:relative;overflow:hidden;border-radius:28px;padding:64px 40px;text-align:center;background:radial-gradient(80% 120% at 50% 0%,#a01212,#7d0000 45%,#4a0707)}
+  .band .stack img{width:190px}
+  .band .stack b{font-size:38px}
+  .band p{color:#f3dcdc;margin:26px 0 24px;font-size:17px}
+
+  /* Service area */
+  .area{display:grid;grid-template-columns:.8fr 1.2fr;gap:20px;align-items:stretch}
+  .area-side{padding:30px;border:1px solid var(--line);border-radius:22px;background:var(--bg-2)}
+  .area-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border:1px solid var(--line-2);border-radius:14px;margin-bottom:26px}
+  .area-tab{font:inherit;font-family:Poppins;font-size:14px;font-weight:500;color:var(--muted);background:none;border:0;border-radius:10px;padding:10px;cursor:pointer;transition:.2s}
+  .area-tab[aria-selected="true"]{background:var(--maroon-2);color:#fff}
+  .area-big{display:block;font-family:Poppins;font-weight:600;font-size:26px;color:#fff;margin-bottom:8px}
+  .area-info p{color:var(--muted);font-size:15px}
+  .towns{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
+  .towns li{font-size:13.5px;color:#f1e6e6;padding:6px 12px;border-radius:999px;border:1px solid var(--line-2);background:rgba(255,255,255,.03)}
+  .area-note{display:flex;align-items:center;gap:8px}
+  .area-note svg{color:var(--red);flex:none}
+  .map-wrap{border-radius:22px;overflow:hidden;border:1px solid var(--line-2);min-height:520px;background:#111}
+  #map{width:100%;height:100%;min-height:520px}
+  .leaflet-container{background:#0e0707;font-family:Inter,sans-serif}
+  .leaflet-control-attribution{background:rgba(14,7,7,.7)!important;color:#999!important;font-size:10px}
+  .leaflet-control-attribution a{color:#bbb!important}
+  .map-label{background:none;border:0;box-shadow:none;color:#fff;font-family:Poppins;font-weight:600;font-size:12px;text-shadow:0 1px 3px #000}
+  .map-label::before{display:none}
+  .hq-pin{width:16px;height:16px;border-radius:50%;background:var(--red);border:3px solid #fff;box-shadow:0 0 0 6px rgba(224,58,47,.35)}
+
+  /* Owner */
+  .owner{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:center;padding:48px;border:1px solid var(--line);border-radius:28px;background:radial-gradient(70% 90% at 0% 0%,rgba(125,0,0,.35),transparent 60%),var(--bg-2)}
+  .owner-photo{position:relative}
+  .owner-photo::before{content:"";position:absolute;inset:-10px -10px 10px 10px;border-radius:24px;background:linear-gradient(135deg,var(--maroon-2),#3d0606)}
+  .owner-photo img{position:relative;width:100%;aspect-ratio:1;object-fit:cover;border-radius:22px;box-shadow:0 30px 60px -25px rgba(0,0,0,.8)}
+  .owner-copy h2{font-size:clamp(32px,3.6vw,46px);margin:14px 0 4px}
+  .owner-copy .role{font-family:Poppins;color:var(--red);font-weight:500;margin-bottom:20px}
+  .owner-copy p{color:var(--muted);margin-bottom:14px}
+  .owner-chips{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 28px}
+  .owner-chips span{display:inline-flex;align-items:center;gap:8px;font-family:Poppins;font-size:13px;color:#fff;padding:8px 14px;border-radius:999px;border:1px solid var(--line-2);background:rgba(255,255,255,.04)}
+  .owner-chips svg{color:var(--red)}
+  .owner-chips img{height:14px;width:auto}
+
+  /* Contact */
+  .contact{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:start}
+  .contact h2{font-size:clamp(30px,3.2vw,42px);margin:16px 0 14px}
+  .contact > div > p{color:var(--muted)}
+  .clist{list-style:none;margin-top:30px;display:grid;gap:12px}
+  .clist li{display:flex;gap:14px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--bg-2)}
+  .clist .ci{width:42px;height:42px;border-radius:11px;background:rgba(224,58,47,.12);color:var(--red);display:grid;place-items:center;flex:none}
+  .clist small{display:block;font-size:12px;color:var(--dim)}
+  .clist a,.clist strong{text-decoration:none;font-family:Poppins;font-weight:500;color:#fff;font-size:15.5px}
+  form{padding:36px;border:1px solid var(--line-2);border-radius:22px;background:linear-gradient(180deg,#1a0d0d,#130909);display:grid;gap:16px}
+  form h3{font-size:21px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  label{font-size:13px;font-weight:500;color:var(--muted);display:grid;gap:7px}
+  input,select,textarea{font:inherit;font-size:15.5px;padding:13px 15px;border:1px solid var(--line-2);border-radius:12px;background:rgba(255,255,255,.04);color:#fff;width:100%}
+  select option{color:#000}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(224,58,47,.2)}
+  textarea{min-height:120px;resize:vertical}
+  .form-status{display:none;padding:14px 16px;border-radius:12px;font-size:15px;line-height:1.5}
+  .form-status.ok{display:block;background:rgba(46,160,67,.14);border:1px solid rgba(46,160,67,.45);color:#d6f5dc}
+  .form-status.err{display:block;background:rgba(224,58,47,.14);border:1px solid rgba(224,58,47,.5);color:#ffd9d6}
+  .form-status a{color:#fff}
+  button[disabled]{opacity:.6;cursor:wait}
+  .form-note{font-size:12.5px;color:var(--dim);text-align:center}
+
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:56px 0 30px;color:var(--muted);font-size:15px}
+  .foot{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:48px;margin-bottom:40px}
+  .foot p{margin-top:18px;max-width:340px}
+  .foot h4{color:#fff;font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:16px;font-weight:500}
+  .foot ul{list-style:none;display:grid;gap:9px}
+  .foot a{text-decoration:none}
+  .foot a:hover{color:#fff}
+  .copy{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13.5px;color:var(--dim);border-top:1px solid var(--line);padding-top:22px}
+
+  @media (max-width:980px){
+    .menu a:not(.btn){display:none}
+    .nav-ins{display:none!important}
+    .selector{grid-template-columns:1fr;margin-top:-50px}
+    .panel.on{grid-template-columns:1fr}
+    .panel-media{min-height:300px}
+    .contact,.foot,.owner,.area{grid-template-columns:1fr}
+    .map-wrap,#map{min-height:400px}
+    .owner{gap:36px}
+    .owner-photo{max-width:380px}
+    .stats{grid-template-columns:1fr 1fr}
+    .stat:nth-child(2){border-right:0}
+    .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  }
+  @media (max-width:640px){
+    body{font-size:16px}
+    .lockup small{display:none}
+    .lockup img{height:34px}
+    .lockup b{font-size:16px;white-space:nowrap}
+    .menu .btn{padding:10px 14px;font-size:13px;white-space:nowrap}
+    .stack img{width:170px}
+    .stack b{font-size:34px}
+    .stack small{font-size:11px;letter-spacing:.3em}
+    .hero{padding:64px 0 100px}
+    .panel-copy{padding:28px 22px}
+    .svc-list,.row,.steps,.stats{grid-template-columns:1fr}
+    .stat{border-right:0!important;border-bottom:1px solid var(--line)}
+    .gallery,.gallery.radio{grid-template-columns:1fr;grid-template-rows:none;grid-template-areas:none}
+    .gallery figure{grid-area:auto!important}
+    .gallery figure{height:230px}
+    .g-door,.r-rack{height:420px!important}
+    section{padding:64px 0}
+    form{padding:24px}
+    .owner{padding:28px 22px}
+    .band{padding:48px 22px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="lockup" aria-label="F2 Solutions home">
+      <img src="images/logo-mark-dark.png" alt="">
+      <span><b>F2 SOLUTIONS</b><small>PROPERTY · SECURITY · RADIO</small></span>
+    </a>
+    <nav class="menu">
+      <a href="#divisions" data-go="property">Property</a>
+      <a href="#divisions" data-go="security">Security</a>
+      <a href="#divisions" data-go="radio">Radio</a>
+      <a href="#work">Our Work</a>
+      <a href="#area">Service Area</a>
+      <a href="#owner">About</a>
+      <span class="nav-ins"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Fully Insured</span>
+      <a href="#contact" class="btn btn-red">Free Estimate</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="stack">
+        <img src="images/logo-mark-white.png" alt="F2 Solutions logo">
+        <b>F2 SOLUTIONS</b>
+        <small>PROPERTY · SECURITY · RADIO</small>
+        <em>MANAGING, MAINTAINING &amp; IMPROVING</em>
+      </div>
+      <h1>Homes, businesses and radio stations, <strong>kept running right.</strong></h1>
+      <p>One fully insured, local team for property maintenance, certified Ring camera installation across the Quad Cities, plus radio station engineering up to 350 miles away.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-white" href="#contact">Get a Free Estimate</a>
+        <a class="btn btn-ghost" href="tel:3095071823">Call 309.507.1823</a>
+      </div>
+      <div class="badges">
+        <span class="badge-ins"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>FULLY INSURED</span>
+        <span>Free Estimates</span>
+        <span class="badge-ring"><img src="images/ring-logo-white.svg" alt="Ring">Certified Installer</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="selector" role="tablist" aria-label="F2 divisions">
+      <button class="sel" role="tab" aria-selected="true" data-tab="property"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><span><b>F2 Property Solutions</b><span>Maintenance &amp; repairs</span></span></button>
+      <button class="sel" role="tab" aria-selected="false" data-tab="security"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="2" width="10" height="20" rx="3"/><circle cx="12" cy="9" r="2.5"/><path d="M10 16h4"/></svg></span><span><b>F2 Security &amp; Smart Home</b><span>Certified Ring installs</span></span></button>
+      <button class="sel" role="tab" aria-selected="false" data-tab="radio"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 10v12M8.5 22L12 10l3.5 12M9.6 17h4.8"/><path d="M8.5 6.5a5 5 0 0 1 7 0M6 4a8.5 8.5 0 0 1 12 0"/><circle cx="12" cy="9" r="1"/></svg></span><span><b>F2 Radio</b><span>Station engineering</span></span></button>
+    </div>
+  </div>
+
+  <section id="divisions" style="padding-top:56px">
+    <div class="wrap">
+
+      <!-- PROPERTY -->
+      <div class="panel on" id="tab-property" role="tabpanel">
+        <div class="panel-copy">
+          <span class="tag">F2 Property Solutions</span>
+          <h3>Managing, maintaining and improving your property</h3>
+          <p class="lead">Homes, rentals, commercial buildings and self-storage facilities, whether it's one project or year-round care.</p>
+          <ul class="svc-list">
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>General handyman services</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Mounting TVs</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Flooring</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Backsplash tile</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Faucet replacement</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Light fixture replacement</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Receptacle replacement</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Property clean-outs</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Material hauling</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Snow &amp; ice management</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Property overgrowth removal</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Rental property turnover</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Facility maintenance management</li>
+          </ul>
+          <a class="btn btn-red" href="#contact" data-div="F2 Property Solutions">Request an Estimate</a>
+        </div>
+        <div class="panel-media"><img src="images/truck-side.jpg" alt="F2 Property Solutions service truck" style="object-position:40% 60%"><span class="chip">Fully equipped service truck</span></div>
+      </div>
+
+      <!-- SECURITY -->
+      <div class="panel" id="tab-security" role="tabpanel">
+        <div class="panel-copy">
+          <span class="tag">F2 Security &amp; Smart Home</span>
+          <img class="ring-inline" src="images/ring-logo.svg" alt="Ring">
+          <h3>Certified Ring camera installation</h3>
+          <p class="lead">Installed by a certified Ring installer. Every camera is placed for the best coverage, powered properly and connected to your phone before we leave.</p>
+          <ul class="svc-list">
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Video doorbells</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Floodlight &amp; spotlight cams</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Indoor &amp; outdoor cameras</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>App setup &amp; walkthrough</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>TV mounting</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Homes &amp; businesses</li>
+          </ul>
+          <a class="btn btn-red" href="#contact" data-div="F2 Security &amp; Smart Home">Schedule an Install</a>
+        </div>
+        <div class="panel-media media-dark">
+          <div class="ring-cert">
+            <img src="images/ring-logo-white.svg" alt="Ring">
+            <span class="rc-line"></span>
+            <b>CERTIFIED INSTALLER</b>
+          </div>
+        </div>
+      </div>
+
+      <!-- RADIO -->
+      <div class="panel" id="tab-radio" role="tabpanel">
+        <div class="panel-copy">
+          <span class="tag">F2 Radio</span>
+          <h3>Engineering that keeps your station on the air</h3>
+          <p class="lead">Hands-on support for radio stations, from the transmitter site to the studio and everything that connects them.</p>
+          <ul class="svc-list">
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Transmitter installation</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Transmitter maintenance &amp; repair</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Studio build-outs</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Studio wiring &amp; equipment</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>STL &amp; IP audio links</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Station IT &amp; streaming</li>
+          </ul>
+          <a class="btn btn-red" href="#contact" data-div="F2 Radio">Talk to F2 Radio</a>
+        </div>
+        <div class="panel-media"><img src="images/radio-studio-wall.jpg" alt="Radio studio built out with a wall of displays" style="object-position:center 55%"><span class="chip">Studio build-out</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="work" style="padding-top:24px">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Our Work</span>
+        <h2>On the job across the <em>Quad Cities</em></h2>
+        <p>Equipped for year-round work, from summer mowing and clean-outs to overnight snow plowing.</p>
+      </div>
+      <div class="gallery">
+        <figure class="g-door"><img src="images/truck-door.jpg" alt="F2 Property Solutions logo on the truck door" loading="lazy"><figcaption>Our truck</figcaption></figure>
+        <figure class="g-plow"><img src="images/plow.jpg" alt="F2 truck with snow plow at night" loading="lazy"><figcaption>Snow &amp; ice</figcaption></figure>
+        <figure class="g-mow"><img src="images/mower.jpg" alt="Commercial mower beside the F2 truck" loading="lazy"><figcaption>Overgrowth removal</figcaption></figure>
+        <figure class="g-rig"><img src="images/truck-trailer.jpg" alt="F2 service truck with dump trailer" loading="lazy" style="object-position:center 62%"><figcaption>Truck &amp; dump trailer</figcaption></figure>
+        <figure class="g-clean"><img src="images/cleanout.jpg" alt="Loaded trailer from a property clean-out" loading="lazy" style="object-position:center 60%"><figcaption>Clean-outs &amp; hauling</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="studios" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">F2 Radio</span>
+        <h2>Studio builds &amp; <em>station engineering</em></h2>
+        <p>On-air studios, podcast rooms, voice booths and the equipment racks that keep them running.</p>
+      </div>
+      <div class="gallery radio">
+        <figure class="r-rack"><img src="images/radio-rack.jpg" alt="Broadcast equipment rack" loading="lazy" style="object-position:center 40%"><figcaption>Equipment rack</figcaption></figure>
+        <figure class="r-a"><img src="images/radio-studio-blue.jpg" alt="On-air studio with blue accent lighting" loading="lazy"><figcaption>On-air studio</figcaption></figure>
+        <figure class="r-b"><img src="images/radio-studio-desk.jpg" alt="Radio studio with mic arms and console" loading="lazy"><figcaption>Studio build-out</figcaption></figure>
+        <figure class="r-c"><img src="images/radio-podcast.jpg" alt="Podcast studio with four mic positions" loading="lazy"><figcaption>Podcast studio</figcaption></figure>
+        <figure class="r-d"><img src="images/radio-studio-wood.jpg" alt="Talk studio with wood console desk" loading="lazy"><figcaption>Talk studio</figcaption></figure>
+        <figure class="r-e"><img src="images/radio-studio-white.jpg" alt="Street-facing studio with guest mic positions" loading="lazy" style="object-position:center 70%"><figcaption>Studio build-out</figcaption></figure>
+        <figure class="r-f"><img src="images/radio-booth.jpg" alt="Production booth with acoustic foam and console" loading="lazy"><figcaption>Production booth</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="area" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Service Area</span>
+        <h2>Local for your property. <em>350 miles for radio.</em></h2>
+        <p>Property and security work within 60 miles of Davenport. Radio projects up to 350 miles away.</p>
+      </div>
+      <div class="area">
+        <div class="area-side">
+          <div class="area-tabs" role="tablist">
+            <button class="area-tab" role="tab" aria-selected="true" data-area="local">Property &amp; Security</button>
+            <button class="area-tab" role="tab" aria-selected="false" data-area="radio">F2 Radio</button>
+          </div>
+          <div class="area-info" id="area-local">
+            <b class="area-big">60-mile radius</b>
+            <p>Centered on Davenport, covering the Quad Cities and surrounding communities, including:</p>
+            <ul class="towns"><li>Davenport</li><li>Bettendorf</li><li>Moline</li><li>Rock Island</li><li>East Moline</li><li>Eldridge</li><li>Le Claire</li><li>Muscatine</li><li>Clinton</li><li>DeWitt</li><li>Geneseo</li><li>Aledo</li><li>Maquoketa</li><li>Kewanee</li><li>Galesburg</li><li>Monmouth</li><li>Sterling</li><li>Iowa City</li><li>Coralville</li><li>Burlington</li></ul>
+            <p class="area-note"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-6 8-13a8 8 0 0 0-16 0c0 7 8 13 8 13z"/><circle cx="12" cy="9" r="3"/></svg>Just outside the circle? Call and ask.</p>
+          </div>
+          <div class="area-info" id="area-radio" hidden>
+            <b class="area-big">350-mile radius</b>
+            <p>Cammeron travels up to 350 miles from Davenport for transmitter work, studio builds, audio links and station IT. That reaches stations in and around:</p>
+            <ul class="towns"><li>Chicago</li><li>Milwaukee</li><li>Madison</li><li>Des Moines</li><li>Cedar Rapids</li><li>Peoria</li><li>Springfield</li><li>St. Louis</li><li>Rochester</li><li>Green Bay</li><li>Indianapolis</li><li>Kansas City</li><li>Minneapolis</li><li>Omaha</li><li>Lincoln</li><li>Sioux Falls</li></ul>
+            <p class="area-note"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-6 8-13a8 8 0 0 0-16 0c0 7 8 13 8 13z"/><circle cx="12" cy="9" r="3"/></svg>Station farther out? Reach out anyway.</p>
+          </div>
+        </div>
+        <div class="map-wrap"><div id="map" role="img" aria-label="Map of the F2 Solutions service area"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat"><b>Fully Insured LLC</b><span>Protection on every job</span></div>
+        <div class="stat"><b>Certified Ring installer</b><span>Cameras &amp; doorbells</span></div>
+        <div class="stat"><b>Free estimates</b><span>Clear, upfront pricing</span></div>
+        <div class="stat"><b>Three divisions</b><span>Property · Security · Radio</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">How It Works</span>
+        <h2>Simple from first call to <em>finished job</em></h2>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="n">01</span><h3>Reach out</h3><p>Call, email or send the form below with a few details about what you need.</p></div>
+        <div class="step"><span class="n">02</span><h3>Free estimate</h3><p>We look at the work and give you a clear, honest price before anything starts.</p></div>
+        <div class="step"><span class="n">03</span><h3>Job done right</h3><p>We complete the work on schedule and keep you updated from start to finish.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="band">
+        <div class="stack">
+          <img src="images/logo-mark-white.png" alt="">
+          <b>F2 SOLUTIONS</b>
+          <small>PROPERTY · SECURITY · RADIO</small>
+        </div>
+        <p><strong>Fully Insured.</strong> Based in Davenport. Ready when you are.</p>
+        <a class="btn btn-white" href="tel:3095071823">Call 309.507.1823</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="owner" style="padding-top:0">
+    <div class="wrap owner">
+      <div class="owner-photo">
+        <img src="images/cammeron.jpg" alt="Cammeron Ford, owner of F2 Solutions" loading="lazy">
+      </div>
+      <div class="owner-copy">
+        <span class="eyebrow">Meet the Owner</span>
+        <h2>Cammeron Ford</h2>
+        <p class="role">Owner, F2 Solutions</p>
+        <p>Cammeron started F2 Solutions to give homeowners and businesses in the Quad Cities, and radio stations across the region, one dependable person to call. When you reach out, you're talking to the owner, and he's the one who shows up to do the work.</p>
+        <p>His work ranges from repairs, clean-outs and snow removal to certified Ring camera installs and building out radio studios. Whatever the job, he brings the same approach: honest pricing, clear communication and work done right the first time.</p>
+        <div class="owner-chips">
+          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Fully Insured</span>
+          <span><img src="images/ring-logo-white.svg" alt="Ring">Certified Installer</span>
+          <span>Radio studio builds</span>
+        </div>
+        <a class="btn btn-red" href="tel:3095071823">Call Cammeron: 309.507.1823</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="padding-top:0">
+    <div class="wrap contact">
+      <div>
+        <span class="eyebrow">Contact</span>
+        <h2>Request your free estimate</h2>
+        <p>Tell us what you need and we'll follow up quickly to schedule a time.</p>
+        <ul class="clist">
+          <li><span class="ci"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><div><small>Phone</small><a href="tel:3095071823">309.507.1823</a></div></li>
+          <li><span class="ci"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M22 6l-10 7L2 6"/></svg></span><div><small>Email</small><a href="mailto:f2solutionsqc@gmail.com">f2solutionsqc@gmail.com</a></div></li>
+          <li><span class="ci"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-6 8-13a8 8 0 0 0-16 0c0 7 8 13 8 13z"/><circle cx="12" cy="9" r="3"/></svg></span><div><small>Office</small><strong>210 Emerson Place, Ste 300, Davenport, IA</strong></div></li>
+        </ul>
+      </div>
+      <form id="quote">
+        <h3>Tell us about your project</h3>
+        <div class="row">
+          <label>Name<input name="name" required autocomplete="name"></label>
+          <label>Phone<input name="phone" type="tel" required autocomplete="tel"></label>
+        </div>
+        <div class="row">
+          <label>Email<input name="email" type="email" required autocomplete="email"></label>
+          <label>Division
+            <select name="division" id="division">
+              <option>F2 Property Solutions</option>
+              <option>F2 Security &amp; Smart Home</option>
+              <option>F2 Radio</option>
+            </select>
+          </label>
+        </div>
+        <label>Service needed<select name="service" id="service"></select></label>
+        <label>Project details<textarea name="details" placeholder="What needs to be done, the location, and your timing"></textarea></label>
+        <button class="btn btn-red" type="submit">Request My Free Estimate</button>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        <p class="form-note">Your request goes straight to F2 Solutions. We'll get back to you soon.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="#top" class="lockup"><img src="images/logo-mark-dark.png" alt=""><span><b>F2 SOLUTIONS</b><small>PROPERTY · SECURITY · RADIO</small></span></a>
+        <p>A fully insured LLC serving homeowners and businesses across the Quad Cities, and radio stations within 350 miles.</p>
+      </div>
+      <div>
+        <h4>Divisions</h4>
+        <ul>
+          <li><a href="#divisions" data-go="property">F2 Property Solutions</a></li>
+          <li><a href="#divisions" data-go="security">F2 Security &amp; Smart Home</a></li>
+          <li><a href="#divisions" data-go="radio">F2 Radio</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:3095071823">309.507.1823</a></li>
+          <li><a href="mailto:f2solutionsqc@gmail.com">f2solutionsqc@gmail.com</a></li>
+          <li><a href="https://www.f2solutionsqc.com">f2solutionsqc.com</a></li>
+          <li>210 Emerson Place, Ste 300, Davenport, IA</li>
+          <li><a href="https://www.facebook.com/profile.php?id=61591729771902" target="_blank" rel="noopener">Facebook →</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy"><span>© <span id="yr"></span> F2 Solutions LLC · f2solutionsqc.com</span><span>Managing, Maintaining &amp; Improving</span></div>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+  // Division tabs
+  const tabs = document.querySelectorAll('.sel');
+  const show = name => {
+    tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.tab === name));
+    document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'tab-' + name));
+  };
+  tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.tab)));
+  document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', () => show(a.dataset.go)));
+
+  // Contact form: services follow the chosen division
+  const SERVICES = {
+    "F2 Property Solutions": ["General handyman services","Mounting TVs","Flooring","Backsplash tile","Faucet replacement","Light fixture replacement","Receptacle replacement","Property clean-out","Material hauling","Snow & ice management","Property overgrowth removal","Rental property turnover","Facility maintenance management","Something else"],
+    "F2 Security & Smart Home": ["Ring camera installation","Ring doorbell installation","TV mounting","Something else"],
+    "F2 Radio": ["Transmitter work","Studio build","STL / IP audio link","Station IT & streaming","Something else"]
+  };
+  const div = document.getElementById('division'), svc = document.getElementById('service');
+  const fill = () => { svc.innerHTML = SERVICES[div.value].map(s => `<option>${s.replace('&','&amp;')}</option>`).join(''); };
+  div.addEventListener('change', fill); fill();
+  document.querySelectorAll('[data-div]').forEach(b => b.addEventListener('click', () => { div.value = b.dataset.div; fill(); }));
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  // Estimate form: sends straight to the F2 inbox via FormSubmit (formsubmit.co)
+  const FORM_ENDPOINT = 'https://formsubmit.co/ajax/f2solutionsqc@gmail.com';
+  const quote = document.getElementById('quote'), status = document.getElementById('form-status');
+  quote.addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = quote.querySelector('button[type=submit]'), label = btn.textContent;
+    const f = new FormData(quote);
+    if (f.get('_honey')) return;                       // spam bot filled the hidden field
+    const data = {
+      _subject: `New estimate request: ${f.get('division')} - ${f.get('service')}`,
+      _template: 'table',
+      Name: f.get('name'), Phone: f.get('phone'), email: f.get('email'),
+      Division: f.get('division'), Service: f.get('service'), Details: f.get('details') || '(none)'
+    };
+    btn.disabled = true; btn.textContent = 'Sending…'; status.className = 'form-status';
+    try {
+      const r = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || String(j.success) === 'false') throw new Error(j.message || r.status);
+      quote.reset(); fill();
+      status.className = 'form-status ok';
+      status.textContent = `Thanks, ${data.Name}! Your request was sent. We'll be in touch soon.`;
+    } catch (err) {
+      status.className = 'form-status err';
+      status.innerHTML = 'Sorry, your request didn\'t go through. Please call <a href="tel:3095071823">309.507.1823</a> or email <a href="mailto:f2solutionsqc@gmail.com">f2solutionsqc@gmail.com</a>.';
+    } finally {
+      btn.disabled = false; btn.textContent = label;
+    }
+  });
+  // Service area map (Leaflet + CARTO dark tiles + US state outlines)
+  (function(){
+    const HQ=[41.5236,-90.5776], RADIUS_M=60*1609.34;
+    const map=L.map('map',{scrollWheelZoom:false,zoomSnap:0.25,zoomControl:true,attributionControl:true});
+    map.setView(HQ,9);
+    const esri='https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/';
+    L.tileLayer(esri+'World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',{maxZoom:16,attribution:'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors'}).addTo(map);
+    L.tileLayer(esri+'World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}',{maxZoom:16,pane:'shadowPane'}).addTo(map);
+    const hq=L.marker(HQ,{icon:L.divIcon({className:'',html:'<div class="hq-pin"></div>',iconSize:[16,16],iconAnchor:[8,8]})})
+      .bindTooltip('F2 Solutions · Davenport',(innerWidth<640?{permanent:true,direction:'top',offset:[0,-10],className:'map-label'}:{permanent:true,direction:'right',offset:[10,0],className:'map-label'})).addTo(map);
+    const circle=L.circle(HQ,{radius:RADIUS_M,color:'#e03a2f',weight:2,fillColor:'#9a0f0f',fillOpacity:.22});
+    const radioCircle=L.circle(HQ,{radius:350*1609.34,color:'#e03a2f',weight:2,dashArray:'6 6',fillColor:'#9a0f0f',fillOpacity:.18});
+    const showLocal=()=>{ map.removeLayer(radioCircle); circle.addTo(map); map.fitBounds(circle.getBounds(),{padding:[20,20]}); };
+    const showRadio=()=>{ map.removeLayer(circle); radioCircle.addTo(map); map.fitBounds(radioCircle.getBounds(),{padding:[10,10]}); };
+    document.querySelectorAll('.area-tab').forEach(b=>b.addEventListener('click',()=>{
+      document.querySelectorAll('.area-tab').forEach(x=>x.setAttribute('aria-selected',x===b));
+      document.getElementById('area-local').hidden=b.dataset.area!=='local';
+      document.getElementById('area-radio').hidden=b.dataset.area!=='radio';
+      b.dataset.area==='local'?showLocal():showRadio();
+    }));
+    showLocal();
+    window.addEventListener('resize',()=>map.invalidateSize());
+  })();
+</script>
+</body>
+</html>
