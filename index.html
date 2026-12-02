@@ -592,6 +592,12 @@
   };
   tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.tab)));
   document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', () => show(a.dataset.go)));
+  // Open a division from the link: ?division=radio or #radio (used by f2radio.com)
+  (function(){
+    const q=new URLSearchParams(location.search).get('division'), h=location.hash.slice(1);
+    const want=['property','security','radio'].find(d=>d===q||d===h);
+    if(want){ show(want); requestAnimationFrame(()=>document.getElementById('divisions').scrollIntoView()); }
+  })();
 
   // Contact form: services follow the chosen division
   const SERVICES = {
