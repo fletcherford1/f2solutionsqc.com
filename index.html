@@ -83,6 +83,7 @@
 
   section[id],#divisions{scroll-margin-top:84px}
   /* Founder-led hero */
+  section.fhero{padding:0}
   .fhero{position:relative;overflow:hidden;background:radial-gradient(90% 80% at 75% 30%,#a01212 0%,#6d0303 35%,#2a0707 70%,var(--bg) 100%)}
   .fhero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:72px 72px;opacity:.5;mask-image:radial-gradient(70% 60% at 60% 30%,#000,transparent 75%);-webkit-mask-image:radial-gradient(70% 60% at 60% 30%,#000,transparent 75%)}
   .fh-founder{position:absolute;right:max(0px,calc(50% - 660px));top:40px;height:min(calc(100vh - 220px),620px);z-index:1;filter:drop-shadow(0 30px 60px rgba(0,0,0,.45))}
@@ -107,17 +108,19 @@
   .fh-stats{position:relative;z-index:2;max-width:var(--max);margin:0 auto;padding:0 24px 40px;display:grid;grid-template-columns:repeat(4,minmax(0,170px))}
   .fh-stat{padding:18px 20px 0 0;border-top:1px solid rgba(255,255,255,.25);margin-right:20px}
   .fh-stat b{display:block;font-family:Poppins;font-size:30px;font-weight:700;color:#fff}.fh-stat span{font-size:13px;color:#e8cccc}
-  .fh-cards{position:relative;z-index:3;max-width:var(--max);margin:0 auto;padding:0 24px 64px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .fh-card{position:relative;height:270px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#1a0b0b;text-decoration:none;color:#fff}
+  .fh-cards{position:relative;z-index:3;max-width:var(--max);margin:0 auto;padding:0 24px 64px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .fh-card{position:relative;height:310px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#1a0b0b;text-decoration:none;color:#fff}
   .fh-card img.ph{width:100%;height:100%;object-fit:cover;transition:transform .5s}
   .fh-card:hover img.ph{transform:scale(1.05)}
-  .fh-card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,4,4,.92) 10%,transparent 65%)}
+  .fh-card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,4,4,.97) 0%,rgba(10,4,4,.9) 38%,rgba(10,4,4,.35) 68%,transparent 85%)}
   .fh-card .t{position:absolute;left:22px;right:22px;bottom:20px;z-index:2}
-  .fh-card small{font-family:Poppins;font-size:11px;letter-spacing:.2em;color:#ffb3ab;text-transform:uppercase}
-  .fh-card h3{font-size:21px;margin:6px 0 4px;color:#fff}.fh-card p{font-size:14px;color:#e2d2d2}
+  .fh-card small{font-family:Poppins;font-size:11px;letter-spacing:.14em;color:#ffb3ab;text-transform:uppercase}
+  .fh-card h3{font-size:19px;margin:6px 0 4px;color:#fff;line-height:1.2}.fh-card p{font-size:13.5px;color:#e2d2d2}
+  .fh-card .q{display:inline-block;margin-top:10px;font-family:Poppins;font-size:13px;font-weight:600;color:#fff;background:var(--maroon-2);padding:6px 12px;border-radius:999px}
   .fh-card .ringbg{display:grid;place-items:center;height:100%;background:radial-gradient(circle at 50% 40%,#5a0b0b,#160808 70%)}.fh-card .ringbg img{width:42%}
   @media(max-width:900px){
     .fh-founder{right:-60px;top:24px;height:min(50vh,440px)}
+    .fh-cards{grid-template-columns:none}
     .fh-founder img{mask-image:linear-gradient(to bottom,#000 55%,transparent 95%);-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 95%)}
     .fh-tag{display:none}
     .fh-copy{padding-top:44px}
@@ -125,9 +128,9 @@
     .fh-lead{max-width:62%}
     .fh-stats{grid-template-columns:repeat(2,1fr);row-gap:18px}
     .fh-cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:48px}
-    .fh-card{flex:0 0 78%;scroll-snap-align:start;height:230px}
+    .fh-card{flex:0 0 74%;scroll-snap-align:start;height:250px}
   }
-  @media(max-width:480px){.fh-more{display:none}.fh-ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fh-ctas .btn{padding:14px 8px;font-size:14px}.fh-services{max-width:none;margin-right:-24px}.fh-eyebrow{font-size:10px;letter-spacing:.12em;padding:7px 12px;white-space:nowrap}.fh-cards{padding-left:16px;padding-right:16px;scroll-padding-left:16px}.fh-lead{max-width:100%;text-shadow:0 2px 12px rgba(0,0,0,.55)}.fh-founder{height:min(30vh,250px);right:-18px;top:34px;opacity:.95}.fh-copy{padding-top:36px}}
+  @media(max-width:480px){.fh-more{display:none}.fhero .fh-copy{padding-top:22px;padding-bottom:28px}.fh-founder{top:8px!important}.fh-cards{padding-left:24px!important;padding-right:24px!important;scroll-padding-left:24px!important;padding-bottom:36px}.fh-services{margin-top:18px}.fh-ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fh-ctas .btn{padding:14px 8px;font-size:14px}.fh-services{max-width:none;margin-right:-24px}.fh-eyebrow{font-size:10px;letter-spacing:.12em;padding:7px 12px;white-space:nowrap}.fh-cards{padding-left:16px;padding-right:16px;scroll-padding-left:16px}.fh-lead{max-width:100%;text-shadow:0 2px 12px rgba(0,0,0,.55)}.fh-founder{height:min(30vh,250px);right:-18px;top:34px;opacity:.95}.fh-copy{padding-top:36px}}
 
   /* Featured services */
   .feat{padding:72px 0 8px}
@@ -349,59 +352,13 @@
       <h1 class="fh-title"><span>Property.</span><span>Security.</span><span>Radio.</span></h1>
       <p class="fh-lead">One team for commercial, residential and radio broadcast facilities.</p>
       <div class="fh-ctas"><a class="btn btn-white" href="#contact">Free Estimate</a><a class="btn btn-ghost" href="tel:3095071823">Call 309-507-1823</a></div>
-      <div class="fh-services" aria-label="Popular services"><div class="fh-track"><a href="#featured" data-go="property">Snow removal</a><a href="#featured" data-go="property">Lawn care programs</a><a href="#featured" data-go="property">Rental turnovers</a><a href="#featured" data-go="radio">Studio build-outs</a><a href="#divisions" data-go="property">Handyman repairs</a><a href="#divisions" data-go="property">TV mounting</a><a href="#divisions" data-go="security">Ring cameras</a><a href="#divisions" data-go="property">Flooring &amp; backsplash</a><a href="#divisions" data-go="property">Fixtures &amp; outlets</a><a href="#divisions" data-go="property">Clean-outs</a><a href="#divisions" data-go="radio">Transmitters</a><a href="#divisions" data-go="radio">STL &amp; IP links</a><a tabindex="-1" aria-hidden="true" href="#featured" data-go="property">Snow removal</a><a tabindex="-1" aria-hidden="true" href="#featured" data-go="property">Lawn care programs</a><a tabindex="-1" aria-hidden="true" href="#featured" data-go="property">Rental turnovers</a><a tabindex="-1" aria-hidden="true" href="#featured" data-go="radio">Studio build-outs</a><a tabindex="-1" aria-hidden="true" href="#divisions" data-go="property">Handyman repairs</a><a tabindex="-1" aria-hidden="true" href="#divisions" data-go="property">TV mounting</a><a tabindex="-1" aria-hidden="true" href="#divisions" data-go="security">Ring cameras</a><a tabindex="-1" aria-hidden="true" href="#divisions" data-go="property">Flooring &amp; backsplash</a><a tabindex="-1" aria-hidden="true" href="#divisions" data-go="property">Fixtures &amp; outlets</a><a tabindex="-1" aria-hidden="true" href="#divisions" data-go="property">Clean-outs</a><a tabindex="-1" aria-hidden="true" href="#divisions" data-go="radio">Transmitters</a><a tabindex="-1" aria-hidden="true" href="#divisions" data-go="radio">STL &amp; IP links</a></div></div>
+      <div class="fh-services" aria-label="Popular services"><div class="fh-track"><a href="#contact" data-go="property">Snow removal</a><a href="#contact" data-go="property">Lawn care programs</a><a href="#contact" data-go="property">Rental turnovers</a><a href="#contact" data-go="radio">Studio build-outs</a><a href="#divisions" data-go="property">Handyman repairs</a><a href="#divisions" data-go="property">TV mounting</a><a href="#divisions" data-go="security">Ring cameras</a><a href="#divisions" data-go="property">Flooring &amp; backsplash</a><a href="#divisions" data-go="property">Fixtures &amp; outlets</a><a href="#divisions" data-go="property">Clean-outs</a><a href="#divisions" data-go="radio">Transmitters</a><a href="#divisions" data-go="radio">STL &amp; IP links</a><a tabindex="-1" aria-hidden="true" href="#contact" data-go="property">Snow removal</a><a tabindex="-1" aria-hidden="true" href="#contact" data-go="property">Lawn care programs</a><a tabindex="-1" aria-hidden="true" href="#contact" data-go="property">Rental turnovers</a><a tabindex="-1" aria-hidden="true" href="#contact" data-go="radio">Studio build-outs</a><a tabindex="-1" aria-hidden="true" href="#divisions" data-go="property">Handyman repairs</a><a tabindex="-1" aria-hidden="true" href="#divisions" data-go="property">TV mounting</a><a tabindex="-1" aria-hidden="true" href="#divisions" data-go="security">Ring cameras</a><a tabindex="-1" aria-hidden="true" href="#divisions" data-go="property">Flooring &amp; backsplash</a><a tabindex="-1" aria-hidden="true" href="#divisions" data-go="property">Fixtures &amp; outlets</a><a tabindex="-1" aria-hidden="true" href="#divisions" data-go="property">Clean-outs</a><a tabindex="-1" aria-hidden="true" href="#divisions" data-go="radio">Transmitters</a><a tabindex="-1" aria-hidden="true" href="#divisions" data-go="radio">STL &amp; IP links</a></div></div>
     </div>
     <div class="fh-cards">
-      <a class="fh-card" href="#divisions" data-go="property"><img class="ph" src="images/truck-side.jpg" alt="F2 service truck"><div class="t"><small>Division</small><h3>F2 Property Solutions</h3><p>Repairs, clean-outs, snow &amp; ice, turnovers</p></div></a>
-      <a class="fh-card" href="#divisions" data-go="security"><div class="ringbg"><img src="images/ring-logo-white.svg" alt="Ring"></div><div class="t"><small>Division</small><h3>F2 Security &amp; Smart Home</h3><p>Certified Ring installer · TV mounting</p></div></a>
-      <a class="fh-card" href="#divisions" data-go="radio"><img class="ph" src="images/radio-studio-wall.jpg" alt="Radio studio build-out"><div class="t"><small>Division</small><h3>F2 Radio</h3><p>Transmitters, studios, links &amp; station IT</p></div></a>
-    </div>
-  </section>
-
-  <section id="featured" class="feat">
-    <div class="wrap">
-      <div class="head">
-        <span class="eyebrow">Featured Services</span>
-        <h2>Signature services for <em>homes, businesses and stations</em></h2>
-      </div>
-      <div class="feat-grid">
-        <article class="feat-card">
-          <img src="images/plow.jpg" alt="F2 truck with snow plow at night" loading="lazy">
-          <div class="feat-body">
-            <div class="feat-tags"><span>Commercial</span><span>Residential</span></div>
-            <h3>Snow Removal &amp; Ice Management</h3>
-            <p>Plowing, shoveling and de-icing for lots, drives and walks, on call all winter.</p>
-            <a class="btn btn-red" href="#contact" data-quote="F2 Property Solutions|Snow removal &amp; ice management">Get a Snow Quote</a>
-          </div>
-        </article>
-        <article class="feat-card">
-          <img src="images/mower.jpg" alt="Commercial mower beside the F2 truck" loading="lazy" style="object-position:70% 60%">
-          <div class="feat-body">
-            <div class="feat-tags"><span>Commercial</span><span>Residential</span></div>
-            <h3>Lawn Care Programs</h3>
-            <p>Season-long mowing, cleanups and overgrowth removal so the grounds always look sharp.</p>
-            <a class="btn btn-red" href="#contact" data-quote="F2 Property Solutions|Lawn care program">Get a Lawn Quote</a>
-          </div>
-        </article>
-        <article class="feat-card">
-          <img src="images/cleanout.jpg" alt="Loaded trailer from a property clean-out" loading="lazy" style="object-position:center 60%">
-          <div class="feat-body">
-            <div class="feat-tags"><span>Landlords</span><span>Property managers</span></div>
-            <h3>Rental Turnovers</h3>
-            <p>Clean-outs, repairs, fixtures and flooring to get units rent-ready fast between tenants.</p>
-            <a class="btn btn-red" href="#contact" data-quote="F2 Property Solutions|Rental property turnover">Get a Turnover Quote</a>
-          </div>
-        </article>
-        <article class="feat-card">
-          <img src="images/radio-studio-blue.jpg" alt="On-air radio studio build-out" loading="lazy">
-          <div class="feat-body">
-            <div class="feat-tags"><span>Radio stations</span><span>Broadcast facilities</span></div>
-            <h3>Studio Build-outs &amp; Refreshes</h3>
-            <p>New on-air and production studios, or a refresh of the one you have, built and wired to air.</p>
-            <a class="btn btn-red" href="#contact" data-quote="F2 Radio|Studio build-out or refresh">Get a Studio Quote</a>
-          </div>
-        </article>
-      </div>
+      <a class="fh-card" href="#contact" data-quote="F2 Property Solutions|Snow removal &amp; ice management"><img class="ph" src="images/plow.jpg" alt="F2 truck with snow plow at night"><div class="t"><small>Commercial · Residential</small><h3>Snow Removal</h3><p>Lots, drives and walks, on call all winter</p><span class="q">Get a quote →</span></div></a>
+      <a class="fh-card" href="#contact" data-quote="F2 Property Solutions|Lawn care program"><img class="ph" src="images/mower.jpg" alt="Commercial mower beside the F2 truck" style="object-position:75% 60%"><div class="t"><small>Commercial · Residential</small><h3>Lawn Care Programs</h3><p>Season-long mowing and cleanups</p><span class="q">Get a quote →</span></div></a>
+      <a class="fh-card" href="#contact" data-quote="F2 Property Solutions|Rental property turnover"><img class="ph" src="images/cleanout.jpg" alt="Loaded trailer from a property clean-out" style="object-position:center 60%"><div class="t"><small>Landlords · Property managers</small><h3>Rental Turnovers</h3><p>Clean-outs, repairs and flooring, rent-ready fast</p><span class="q">Get a quote →</span></div></a>
+      <a class="fh-card" href="#contact" data-quote="F2 Radio|Studio build-out or refresh"><img class="ph" src="images/radio-studio-blue.jpg" alt="On-air radio studio build-out"><div class="t"><small>Radio · Broadcast facilities</small><h3>Studio Build-outs &amp; Refreshes</h3><p>On-air and production studios, built to air</p><span class="q">Get a quote →</span></div></a>
     </div>
   </section>
 
