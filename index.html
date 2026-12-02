@@ -129,6 +129,20 @@
   }
   @media(max-width:480px){.fh-services{max-width:none;margin-right:-24px}.fh-eyebrow{font-size:10px;letter-spacing:.12em;padding:7px 12px;white-space:nowrap}.fh-cards{padding-left:16px;padding-right:16px;scroll-padding-left:16px}.fh-lead{max-width:100%;background:linear-gradient(90deg,rgba(40,5,5,.75),transparent);padding-right:30px}.fh-founder{height:min(42vh,340px);right:-90px;top:30px}}
 
+  /* Featured services */
+  .feat{padding:72px 0 8px}
+  .feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .feat-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--bg-2)}
+  .feat-card img{width:100%;height:190px;object-fit:cover}
+  .feat-body{display:flex;flex-direction:column;gap:10px;padding:20px;flex:1}
+  .feat-tags{display:flex;gap:6px;flex-wrap:wrap}
+  .feat-tags span{font-family:Poppins;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#ffb3ab;border:1px solid rgba(224,58,47,.4);border-radius:999px;padding:3px 9px}
+  .feat-card h3{font-size:19px;line-height:1.2}
+  .feat-card p{font-size:14.5px;color:var(--muted);flex:1}
+  .feat-card .btn{align-self:flex-start;padding:11px 18px;font-size:14px}
+  @media(max-width:1100px){.feat-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:640px){.feat-grid{grid-template-columns:1fr}.feat-card img{height:170px}.feat{padding-top:48px}}
+
   /* Division selector (like the reference's tile row) */
   .selector{position:relative;margin:48px auto 0;max-width:980px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:10px;border:1px solid var(--line-2);border-radius:22px;background:rgba(20,10,10,.82);backdrop-filter:blur(12px);box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
   .sel{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--muted);cursor:pointer;font:inherit;text-align:left;transition:.2s}
@@ -335,7 +349,7 @@
       <h1 class="fh-title"><span>Property.</span><span>Security.</span><span>Radio.</span></h1>
       <p class="fh-lead">One team for commercial, residential and radio broadcast facilities.</p>
       <div class="fh-ctas"><a class="btn btn-white" href="#contact">Get a Free Estimate</a><a class="btn btn-ghost" href="tel:3095071823">Call 309.507.1823</a></div>
-      <div class="fh-services" aria-label="Popular services"><div class="fh-track"><a href="#divisions" data-go="property">Handyman repairs</a><a href="#divisions" data-go="property">TV mounting</a><a href="#divisions" data-go="security">Ring cameras</a><a href="#divisions" data-go="property">Flooring &amp; backsplash</a><a href="#divisions" data-go="property">Fixtures &amp; outlets</a><a href="#divisions" data-go="property">Clean-outs</a><a href="#divisions" data-go="property">Snow &amp; ice</a><a href="#divisions" data-go="property">Rental turnovers</a><a href="#divisions" data-go="radio">Transmitters</a><a href="#divisions" data-go="radio">Studio builds</a><a href="#divisions" data-go="radio">STL &amp; IP links</a><a tabindex="-1" aria-hidden="true" href="#divisions" data-go="property">Handyman repairs</a><a tabindex="-1" aria-hidden="true" href="#divisions" data-go="property">TV mounting</a><a tabindex="-1" aria-hidden="true" href="#divisions" data-go="security">Ring cameras</a><a tabindex="-1" aria-hidden="true" href="#divisions" data-go="property">Flooring &amp; backsplash</a><a tabindex="-1" aria-hidden="true" href="#divisions" data-go="property">Fixtures &amp; outlets</a><a tabindex="-1" aria-hidden="true" href="#divisions" data-go="property">Clean-outs</a><a tabindex="-1" aria-hidden="true" href="#divisions" data-go="property">Snow &amp; ice</a><a tabindex="-1" aria-hidden="true" href="#divisions" data-go="property">Rental turnovers</a><a tabindex="-1" aria-hidden="true" href="#divisions" data-go="radio">Transmitters</a><a tabindex="-1" aria-hidden="true" href="#divisions" data-go="radio">Studio builds</a><a tabindex="-1" aria-hidden="true" href="#divisions" data-go="radio">STL &amp; IP links</a></div></div>
+      <div class="fh-services" aria-label="Popular services"><div class="fh-track"><a href="#featured" data-go="property">Snow removal</a><a href="#featured" data-go="property">Lawn care programs</a><a href="#featured" data-go="property">Rental turnovers</a><a href="#featured" data-go="radio">Studio build-outs</a><a href="#divisions" data-go="property">Handyman repairs</a><a href="#divisions" data-go="property">TV mounting</a><a href="#divisions" data-go="security">Ring cameras</a><a href="#divisions" data-go="property">Flooring &amp; backsplash</a><a href="#divisions" data-go="property">Fixtures &amp; outlets</a><a href="#divisions" data-go="property">Clean-outs</a><a href="#divisions" data-go="radio">Transmitters</a><a href="#divisions" data-go="radio">STL &amp; IP links</a><a tabindex="-1" aria-hidden="true" href="#featured" data-go="property">Snow removal</a><a tabindex="-1" aria-hidden="true" href="#featured" data-go="property">Lawn care programs</a><a tabindex="-1" aria-hidden="true" href="#featured" data-go="property">Rental turnovers</a><a tabindex="-1" aria-hidden="true" href="#featured" data-go="radio">Studio build-outs</a><a tabindex="-1" aria-hidden="true" href="#divisions" data-go="property">Handyman repairs</a><a tabindex="-1" aria-hidden="true" href="#divisions" data-go="property">TV mounting</a><a tabindex="-1" aria-hidden="true" href="#divisions" data-go="security">Ring cameras</a><a tabindex="-1" aria-hidden="true" href="#divisions" data-go="property">Flooring &amp; backsplash</a><a tabindex="-1" aria-hidden="true" href="#divisions" data-go="property">Fixtures &amp; outlets</a><a tabindex="-1" aria-hidden="true" href="#divisions" data-go="property">Clean-outs</a><a tabindex="-1" aria-hidden="true" href="#divisions" data-go="radio">Transmitters</a><a tabindex="-1" aria-hidden="true" href="#divisions" data-go="radio">STL &amp; IP links</a></div></div>
     </div>
     <div class="fh-stats">
       <div class="fh-stat"><b>3</b><span>Specialized divisions</span></div>
@@ -347,6 +361,53 @@
       <a class="fh-card" href="#divisions" data-go="property"><img class="ph" src="images/truck-side.jpg" alt="F2 service truck"><div class="t"><small>Division</small><h3>F2 Property Solutions</h3><p>Repairs, clean-outs, snow &amp; ice, turnovers</p></div></a>
       <a class="fh-card" href="#divisions" data-go="security"><div class="ringbg"><img src="images/ring-logo-white.svg" alt="Ring"></div><div class="t"><small>Division</small><h3>F2 Security &amp; Smart Home</h3><p>Certified Ring installer · TV mounting</p></div></a>
       <a class="fh-card" href="#divisions" data-go="radio"><img class="ph" src="images/radio-studio-wall.jpg" alt="Radio studio build-out"><div class="t"><small>Division</small><h3>F2 Radio</h3><p>Transmitters, studios, links &amp; station IT</p></div></a>
+    </div>
+  </section>
+
+  <section id="featured" class="feat">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Featured Services</span>
+        <h2>Signature services for <em>homes, businesses and stations</em></h2>
+      </div>
+      <div class="feat-grid">
+        <article class="feat-card">
+          <img src="images/plow.jpg" alt="F2 truck with snow plow at night" loading="lazy">
+          <div class="feat-body">
+            <div class="feat-tags"><span>Commercial</span><span>Residential</span></div>
+            <h3>Snow Removal &amp; Ice Management</h3>
+            <p>Plowing, shoveling and de-icing for lots, drives and walks, on call all winter.</p>
+            <a class="btn btn-red" href="#contact" data-quote="F2 Property Solutions|Snow removal &amp; ice management">Get a Snow Quote</a>
+          </div>
+        </article>
+        <article class="feat-card">
+          <img src="images/mower.jpg" alt="Commercial mower beside the F2 truck" loading="lazy" style="object-position:70% 60%">
+          <div class="feat-body">
+            <div class="feat-tags"><span>Commercial</span><span>Residential</span></div>
+            <h3>Lawn Care Programs</h3>
+            <p>Season-long mowing, cleanups and overgrowth removal so the grounds always look sharp.</p>
+            <a class="btn btn-red" href="#contact" data-quote="F2 Property Solutions|Lawn care program">Get a Lawn Quote</a>
+          </div>
+        </article>
+        <article class="feat-card">
+          <img src="images/cleanout.jpg" alt="Loaded trailer from a property clean-out" loading="lazy" style="object-position:center 60%">
+          <div class="feat-body">
+            <div class="feat-tags"><span>Landlords</span><span>Property managers</span></div>
+            <h3>Rental Turnovers</h3>
+            <p>Clean-outs, repairs, fixtures and flooring to get units rent-ready fast between tenants.</p>
+            <a class="btn btn-red" href="#contact" data-quote="F2 Property Solutions|Rental property turnover">Get a Turnover Quote</a>
+          </div>
+        </article>
+        <article class="feat-card">
+          <img src="images/radio-studio-blue.jpg" alt="On-air radio studio build-out" loading="lazy">
+          <div class="feat-body">
+            <div class="feat-tags"><span>Radio stations</span><span>Broadcast facilities</span></div>
+            <h3>Studio Build-outs &amp; Refreshes</h3>
+            <p>New on-air and production studios, or a refresh of the one you have, built and wired to air.</p>
+            <a class="btn btn-red" href="#contact" data-quote="F2 Radio|Studio build-out or refresh">Get a Studio Quote</a>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -377,7 +438,8 @@
             <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Receptacle replacement</li>
             <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Property clean-outs</li>
             <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Material hauling</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Snow &amp; ice management</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Snow removal &amp; ice management (commercial &amp; residential)</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Lawn care programs (commercial &amp; residential)</li>
             <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Property overgrowth removal</li>
             <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Rental property turnover</li>
             <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Facility maintenance management</li>
@@ -422,7 +484,7 @@
           <ul class="svc-list">
             <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Transmitter installation</li>
             <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Transmitter maintenance &amp; repair</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Studio build-outs</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Studio build-outs &amp; refreshes</li>
             <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Studio wiring &amp; equipment</li>
             <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>STL &amp; IP audio links</li>
             <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Station IT &amp; streaming</li>
@@ -650,14 +712,15 @@
 
   // Contact form: services follow the chosen division
   const SERVICES = {
-    "F2 Property Solutions": ["General handyman services","Mounting TVs","Flooring","Backsplash tile","Faucet replacement","Light fixture replacement","Receptacle replacement","Property clean-out","Material hauling","Snow & ice management","Property overgrowth removal","Rental property turnover","Facility maintenance management","Something else"],
+    "F2 Property Solutions": ["Snow removal & ice management","Lawn care program","Rental property turnover","General handyman services","Mounting TVs","Flooring","Backsplash tile","Faucet replacement","Light fixture replacement","Receptacle replacement","Property clean-out","Material hauling","Property overgrowth removal","Facility maintenance management","Something else"],
     "F2 Security & Smart Home": ["Ring camera installation","Ring doorbell installation","TV mounting","Something else"],
-    "F2 Radio": ["Transmitter work","Studio build","STL / IP audio link","Station IT & streaming","Something else"]
+    "F2 Radio": ["Studio build-out or refresh","Transmitter work","STL / IP audio link","Station IT & streaming","Something else"]
   };
   const div = document.getElementById('division'), svc = document.getElementById('service');
   const fill = () => { svc.innerHTML = SERVICES[div.value].map(s => `<option>${s.replace('&','&amp;')}</option>`).join(''); };
   div.addEventListener('change', fill); fill();
   document.querySelectorAll('[data-div]').forEach(b => b.addEventListener('click', () => { div.value = b.dataset.div; fill(); }));
+  document.querySelectorAll('[data-quote]').forEach(b => b.addEventListener('click', () => { const [d, v] = b.dataset.quote.split('|'); div.value = d; fill(); svc.value = v; }));
 
   document.getElementById('yr').textContent = new Date().getFullYear();
   // Estimate form: sends straight to f2solutionsqc@gmail.com via Web3Forms (web3forms.com).
